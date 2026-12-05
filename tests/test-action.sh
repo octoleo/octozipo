@@ -187,6 +187,7 @@ create_test_environment() {
 }
 
 # shellcheck disable=SC2317  # invoked through the EXIT trap
+# shellcheck disable=SC2329
 destroy_test_environment() {
 	gpgconf --kill gpg-agent >/dev/null 2>&1 || true
 	export HOME="${REAL_HOME}"
