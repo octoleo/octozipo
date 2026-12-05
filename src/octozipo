@@ -1063,6 +1063,10 @@ function showPackageError() {
 # Output:
 #   - None
 function runUninstall() {
+  if [[ $0 -ef /usr/bin/octozipo ]] && dpkg-query -S /usr/bin/octozipo >/dev/null 2>&1; then
+    printf '%s\n' 'This installation is managed by APT. Use apt to upgrade or remove octozipo.' >&2
+    return 1
+  fi
   # Check if the script "/usr/local/bin/${PROGRAM_CODE}" exists.
   if [ -f "/usr/local/bin/${PROGRAM_CODE}" ]; then
     # Remove the script "/usr/local/bin/${PROGRAM_CODE}".
@@ -1093,6 +1097,10 @@ function runUninstall() {
 # Finally, the permissions for the script will be set to make it
 # executable, and the script will exit.
 function runUpdate() {
+  if [[ $0 -ef /usr/bin/octozipo ]] && dpkg-query -S /usr/bin/octozipo >/dev/null 2>&1; then
+    printf '%s\n' 'This installation is managed by APT. Use apt to upgrade or remove octozipo.' >&2
+    return 1
+  fi
   # remove the current version
   if [ -f "/usr/local/bin/${PROGRAM_CODE}" ]; then
     # just backup in case of failure

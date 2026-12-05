@@ -172,7 +172,8 @@ create_test_environment() {
 	unset GITHUB_ACTIONS GITHUB_OUTPUT GITHUB_STEP_SUMMARY GITHUB_WORKSPACE RUNNER_TEMP
 	unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
 	unset GIT_SIGNING_KEY GIT_GPG_SIGN GIT_SSH_KEY_PATH GIT_SSH_COMMAND
-	unset GIT_EDITOR VISUAL EDITOR OCTOZIPO_BIN
+	unset GIT_EDITOR VISUAL EDITOR
+	export OCTOZIPO_BIN="$OCTOZIPO_SCRIPT"
 	while IFS='=' read -r name _; do
 		unset "${name}"
 	done < <(env | grep -E '^(INPUT_|VDM_)' || true)
@@ -737,7 +738,7 @@ main() {
 	printf 'Date:              %s\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
 
 	ACTION_SCRIPT="$(cd "$(dirname "${ACTION_SCRIPT}")" && pwd)/$(basename "${ACTION_SCRIPT}")"
-	OCTOZIPO_SCRIPT="$(dirname "${ACTION_SCRIPT}")/octozipo"
+	OCTOZIPO_SCRIPT="${OCTOZIPO_TEST_SCRIPT:-$(dirname "${ACTION_SCRIPT}")/octozipo}"
 
 	create_test_environment
 	trap destroy_test_environment EXIT
